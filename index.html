@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="متجر الهب - سوقك الموثوق لكل شي تحتاجه مع خدمة التوصية">
+    <title>متجر طلبك</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- HEADER & NAVIGATION -->
+    <header class="header" id="header">
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <span class="logo-icon">🛒</span>
+                <span>متجر طلبك</span>
+            </a>
+
+            <nav class="nav">
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="تبديل القائمة">
+                    ☰
+                </button>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="nav-link active">الرئيسية</a></li>
+                    <li><a href="#products" class="nav-link">المنتجات</a></li>
+                    <li><a href="#special-request" class="nav-link">اطلب توصية</a></li>
+                    <li><a href="admin.html" class="nav-link">الإدارة</a></li>
+                </ul>
+
+                <button class="cart-button" id="cartButton" aria-label="عرض السلة">
+                    <span>🛒</span>
+                    <span>السلة</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1 class="fade-in">اهلا بك في متجر طلبك</h1>
+            <p class="fade-in">سوقك الموثوق لكل شي تحتاجه - منتجات متنوعة وجودة عالية</p>
+            <div class="fade-in">
+                <a href="#products" class="btn btn-primary btn-lg">شوف المنتجات</a>
+                <a href="#special-request" class="btn btn-outline btn-lg">اطلب توصية منتوج</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section class="section products-section" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">منتجاتنا</h2>
+                <p class="section-subtitle">شوف مجموعتنا المتنوعة من المنتجات</p>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIAL REQUEST SECTION -->
+    <section class="section special-request-section" id="special-request">
+        <div class="container">
+            <div class="special-request-container">
+                <div class="special-request-icon">🔍</div>
+                <div class="section-header">
+                    <h2 class="section-title">ما لقيت اللي تدور عليه؟</h2>
+                    <p class="section-subtitle">قلنا شتريد ونجيبه لك - نساعدك نلقي أي شي تحتاجه</p>
+                </div>
+
+                <form class="special-request-form" id="specialRequestForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="requestName" class="form-label">اسمك *</label>
+                            <input type="text" id="requestName" class="form-input" required placeholder="أحمد علي">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="requestEmail" class="form-label">البريد الإلكتروني *</label>
+                            <input type="email" id="requestEmail" class="form-input" required
+                                placeholder="example@email.com">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="requestPhone" class="form-label">رقم الموبايل *</label>
+                            <input type="tel" id="requestPhone" class="form-input" required placeholder="07XX XXX XXXX">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="requestCategory" class="form-label">نوع المنتج</label>
+                            <select id="requestCategory" class="form-select">
+                                <option value="">اختر النوع...</option>
+                                <option value="electronics">إلكترونيات</option>
+                                <option value="home">بيت وحديقة</option>
+                                <option value="fashion">أزياء وإكسسوارات</option>
+                                <option value="sports">رياضة</option>
+                                <option value="books">كتب</option>
+                                <option value="toys">ألعاب</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="requestProduct" class="form-label">تفاصيل المنتج *</label>
+                        <textarea id="requestProduct" class="form-textarea" required
+                            placeholder="اكتب وصف المنتج اللي تدور عليه بالتفصيل..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="requestBudget" class="form-label">الميزانية (اختياري)</label>
+                        <input type="text" id="requestBudget" class="form-input"
+                            placeholder="مثلاً: 50,000 - 100,000 دينار">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                        أرسل الطلب
+                    </button>
+                </form>
+
+                <div id="requestMessage" class="hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>عن متجر طلبك</h4>
+                    <p>سوقك الموثوق للمنتجات المتنوعة بجودة عالية وخدمة ممتازة</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook">👍</a>
+                        <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+                        <a href="#" class="social-link" aria-label="Instagram">📷</a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">💼</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <a href="#home">الرئيسية</a>
+                    <a href="#products">المنتجات</a>
+                    <a href="#special-request">اطلب توصية</a>
+                    <a href="admin.html">لوحة الإدارة</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>خدمة الزبائن</h4>
+                    <a href="#">معلومات الشحن</a>
+                    <a href="#">الإرجاع والاستبدال</a>
+                    <a href="#">الأسئلة الشائعة</a>
+                    <a href="#">تواصل معنا</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>معلومات التواصل</h4>
+                    <p>📧 support@mtjar-alhub.com</p>
+                    <p>📞 07XX XXX XXXX</p>
+                    <p>📍 بغداد، العراق</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 متجر طلبك. جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CART MODAL -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">سلة التسوق</h3>
+                <button class="modal-close" id="closeCartModal" aria-label="إغلاق">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div id="cartItemsContainer" class="cart-items">
+                    <!-- Cart items will be dynamically loaded here -->
+                </div>
+
+                <div id="cartEmpty" class="cart-empty hidden">
+                    <p style="font-size: 3rem; margin-bottom: 1rem;">🛒</p>
+                    <p style="font-size: 1.125rem;">سلتك فاضية</p>
+                    <p>ضيف منتجات عشان تبدي!</p>
+                </div>
+
+                <div id="cartSummary" class="cart-summary hidden">
+                    <div class="cart-total">
+                        <span>المجموع:</span>
+                        <span id="cartTotalAmount">$0.00</span>
+                    </div>
+                    <button class="checkout-btn" id="checkoutBtn">
+                        إكمال الطلب
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">إكمال الطلب</h3>
+                <button class="modal-close" id="closeCheckoutModal" aria-label="إغلاق">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <form id="checkoutForm" class="special-request-form">
+                    <h4 style="color: var(--color-dark-blue); margin-bottom: 1rem;">معلومات الزبون</h4>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="checkoutName" class="form-label">الاسم الكامل *</label>
+                            <input type="text" id="checkoutName" class="form-input" required
+                                placeholder="علي أحمد محمد">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="checkoutPhone" class="form-label">رقم الموبايل *</label>
+                            <input type="tel" id="checkoutPhone" class="form-input" required
+                                placeholder="07XX XXX XXXX">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="checkoutEmail" class="form-label">البريد الإلكتروني *</label>
+                        <input type="email" id="checkoutEmail" class="form-input" required
+                            placeholder="example@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="checkoutGovernorate" class="form-label">المحافظة *</label>
+                        <select id="checkoutGovernorate" class="form-select" required>
+                            <option value="">اختر محافظتك...</option>
+                            <option value="Baghdad">بغداد</option>
+                            <option value="Basra">البصرة</option>
+                            <option value="Nineveh">نينوى</option>
+                            <option value="Erbil">أربيل</option>
+                            <option value="Sulaymaniyah">السليمانية</option>
+                            <option value="Dohuk">دهوك</option>
+                            <option value="Kirkuk">كركوك</option>
+                            <option value="Anbar">الأنبار</option>
+                            <option value="Diyala">ديالى</option>
+                            <option value="Saladin">صلاح الدين</option>
+                            <option value="Najaf">النجف</option>
+                            <option value="Karbala">كربلاء</option>
+                            <option value="Babil">بابل</option>
+                            <option value="Wasit">واسط</option>
+                            <option value="Maysan">ميسان</option>
+                            <option value="Dhi Qar">ذي قار</option>
+                            <option value="Muthanna">المثنى</option>
+                            <option value="Qadisiyyah">القادسية</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="checkoutAddress" class="form-label">العنوان بالتفصيل *</label>
+                        <textarea id="checkoutAddress" class="form-textarea" required
+                            placeholder="المنطقة، الحي، رقم الدار، الخ..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="checkoutNotes" class="form-label">ملاحظات (اختياري)</label>
+                        <textarea id="checkoutNotes" class="form-textarea"
+                            placeholder="إذا عندك ملاحظات أو طلبات خاصة للطلب..."></textarea>
+                    </div>
+
+                    <div
+                        style="background-color: var(--color-light-gray); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1rem;">
+                        <h4 style="color: var(--color-dark-blue); margin-bottom: 0.5rem;">ملخص الطلب</h4>
+                        <div id="checkoutSummary"></div>
+                        <div
+                            style="display: flex; justify-content: space-between; font-size: 1.25rem; font-weight: 700; color: var(--color-dark-blue); margin-top: 1rem; padding-top: 1rem; border-top: 2px solid var(--color-border);">
+                            <span>المجموع:</span>
+                            <span id="checkoutTotal">$0.00</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                        أرسل الطلب
+                    </button>
+                </form>
+
+                <div id="checkoutMessage" class="hidden"></div>
+            </div>
+        </div>
+    </div>
+    <!-- PRODUCT DETAIL MODAL -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="productModalTitle">تفاصيل المنتج</h3>
+                <button class="modal-close" id="closeProductModal" aria-label="إغلاق">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div id="productDetailContainer">
+                    <img id="productDetailImage" src="" alt="" class="product-detail-image">
+                    <div class="product-detail-info">
+                        <div class="product-category" id="productDetailCategory"></div>
+                        <h2 id="productDetailName"></h2>
+                        <p id="productDetailDescription"
+                            style="color: var(--color-slate); margin: 1rem 0; line-height: 1.8;"></p>
+                        <div class="product-price" id="productDetailPrice" style="font-size: 2rem; margin: 1.5rem 0;">
+                        </div>
+                        <button class="btn btn-primary btn-lg" id="productDetailAddToCart" style="width: 100%;">
+                            ضيف للسلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>

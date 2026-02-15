@@ -1,0 +1,27 @@
+﻿                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <a href="#home">الرئيسية</a>
+                    <a href="#products">المنتجات</a>
+                    <a href="#special-request">اطلب توصية</a>
+                    <a href="admin.html">لوحة الإدارة</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>خدمة الزبائن</h4>
+                    <a href="#">معلومات الشحن</a>
+                    <a href="#">الإرجاع والاستبدال</a>
+                    <a href="#">الأسئلة الشائعة</a>
+                    <a href="#">تواصل معنا</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>معلومات التواصل</h4>
+                    <p>📧 support@mtjar-alhub.com</p>
+                    <p>📞 07XX XXX XXXX</p>
+                    <p>📍 بغداد، العراق</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 متجر الهب. جميع الحقوق محفوظة | مصنوع بعناية من أجل تسوقك</p>
+            </div>
